@@ -4,853 +4,564 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Controle de Vendas</title>
+<title>Gestão Financeira</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Arial, sans-serif;
-}
-
-body {
-    background: #f4f5f9;
-    color: #252a40;
-    padding: 25px;
-}
-
-.container {
-    max-width: 1350px;
-    margin: auto;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-}
-
-header h1 {
-    font-size: 27px;
-}
-
-header p {
-    color: #85899a;
-    margin-top: 5px;
-}
-
-.logo {
-    background: #293452;
-    color: white;
-    padding: 13px 20px;
-    border-radius: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 17px;
-    margin-bottom: 25px;
-}
-
-.card, .box {
-    background: white;
-    border-radius: 15px;
-    padding: 22px;
-    box-shadow: 0 3px 15px #00000008;
-}
-
-.card span {
-    font-size: 13px;
-    color: #85899a;
-}
-
-.card h2 {
-    font-size: 24px;
-    margin-top: 12px;
-}
-
-.blue { color: #586ac4; }
-.green { color: #159c72; }
-.orange { color: #d99432; }
-.purple { color: #9366bd; }
-
-.layout {
-    display: grid;
-    grid-template-columns: 390px 1fr;
-    gap: 20px;
-    align-items: start;
-}
-
-h3 {
-    margin-bottom: 18px;
-    font-size: 18px;
-}
-
-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: #5e6478;
-    margin: 13px 0 7px;
-}
-
-input, select {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #e0e3eb;
-    border-radius: 8px;
-    outline: none;
-    background: white;
-    font-size: 14px;
-    color: #303449;
-}
-
-input:focus, select:focus {
-    border-color: #6879cb;
-}
-
-.product {
-    border: 1px solid #e5e7ee;
-    background: #fafbfe;
-    padding: 13px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-}
-
-.product-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-}
-
-.product-header strong {
-    font-size: 14px;
-}
-
-.remove {
-    background: #ffeded;
-    color: #d34e4e;
-    padding: 6px 10px;
-}
-
-.product-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-}
-
-.product input {
-    background: white;
-}
-
-.subtotal {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid #e5e7ee;
-    font-size: 13px;
-}
-
-.add {
-    width: 100%;
-    padding: 11px;
-    background: #edf0fa;
-    color: #45558e;
-    margin: 5px 0 15px;
-}
-
-.total-box {
-    background: #f0f3ff;
-    padding: 16px;
-    border-radius: 10px;
-    margin-top: 12px;
-}
-
-.total-line {
-    display: flex;
-    justify-content: space-between;
-    margin: 7px 0;
-    font-size: 14px;
-}
-
-.total-line strong {
-    font-size: 16px;
-}
-
-.profit {
-    color: #13996c;
-}
-
-.primary {
-    background: #303b60;
-    color: white;
-    width: 100%;
-    padding: 13px;
-    margin-top: 18px;
-}
-
-.secondary {
-    background: #edf0fa;
-    color: #45558e;
-    width: 100%;
-    padding: 11px;
-    margin-top: 8px;
-}
-
-button {
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: .2s;
-}
-
-button:hover {
-    opacity: .82;
-}
-
-.filters {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 17px;
-}
-
-.filters input {
-    flex: 1;
-}
-
-.filters select {
-    max-width: 150px;
-}
-
-.table-wrap {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 760px;
-}
-
-th {
-    text-align: left;
-    padding: 12px 9px;
-    font-size: 11px;
-    color: #888da0;
-    border-bottom: 1px solid #eee;
-}
-
-td {
-    padding: 14px 9px;
-    border-bottom: 1px solid #f0f0f3;
-    font-size: 13px;
-    vertical-align: middle;
-}
-
-.status {
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-}
-
-.pago {
-    background: #e4f7ee;
-    color: #16865e;
-}
-
-.pendente {
-    background: #fff2dc;
-    color: #b67c27;
-}
-
-.edit {
-    background: #edf0fa;
-    color: #45558e;
-    padding: 7px;
-}
-
-.delete {
-    background: #ffeded;
-    color: #d34e4e;
-    padding: 7px;
-}
-
-.actions {
-    display: flex;
-    gap: 5px;
-}
-
-.empty {
-    text-align: center;
-    color: #999;
-    padding: 30px;
-}
-
-.small {
-    color: #888da0;
-    font-size: 12px;
-    margin-top: 4px;
-}
-
-@media(max-width: 1000px) {
-    .layout { grid-template-columns: 1fr; }
-    .cards { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media(max-width: 550px) {
-    body { padding: 12px; }
-    header { align-items: flex-start; }
-    header h1 { font-size: 20px; }
-    .logo { font-size: 11px; }
-    .cards { grid-template-columns: 1fr 1fr; gap: 9px; }
-    .card { padding: 14px; }
-    .card h2 { font-size: 17px; }
-    .filters { flex-direction: column; }
-    .filters select { max-width: none; }
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f4f5f9;color:#252a40;padding:24px}
+.container{max-width:1350px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+header h1{font-size:26px}
+header p{color:#85899a;margin-top:5px}
+.logo{background:#293452;color:white;padding:13px 20px;border-radius:12px;font-weight:bold}
+nav{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.tab{background:#fff;color:#515a75;padding:13px 20px;border-radius:9px}
+.tab.active{background:#303b60;color:white}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}
+.card,.box{background:white;border-radius:14px;padding:21px;box-shadow:0 3px 15px #00000008}
+.card span{font-size:13px;color:#85899a}
+.card h2{font-size:23px;margin-top:10px}
+.blue{color:#586ac4}.green{color:#159c72}.orange{color:#d99432}.purple{color:#9366bd}.red{color:#d34e4e}
+.layout{display:grid;grid-template-columns:370px 1fr;gap:18px;align-items:start}
+h3{font-size:18px;margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;color:#5e6478;margin:13px 0 7px}
+input,select{width:100%;padding:11px;border:1px solid #e0e3eb;border-radius:8px;outline:none;background:white;font-size:14px;color:#303449}
+input:focus,select:focus{border-color:#6879cb}
+button{border:0;border-radius:8px;cursor:pointer;font-weight:600;padding:11px}
+button:hover{opacity:.85}
+.primary{background:#303b60;color:white;width:100%;margin-top:17px}
+.secondary{background:#edf0fa;color:#45558e;width:100%;margin-top:8px}
+.add{background:#edf0fa;color:#45558e;width:100%;margin:8px 0 15px}
+.product{border:1px solid #e5e7ee;background:#fafbfe;padding:12px;border-radius:10px;margin-bottom:12px}
+.product-header{display:flex;justify-content:space-between;margin-bottom:8px}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.subtotal{display:flex;justify-content:space-between;margin-top:10px;font-size:13px}
+.total-box{background:#f0f3ff;padding:15px;border-radius:10px;margin-top:12px}
+.total-line{display:flex;justify-content:space-between;margin:8px 0;font-size:14px}
+.profit{color:#159c72}
+.filters{display:flex;gap:9px;margin-bottom:16px}
+.filters input{flex:1}
+.filters select{max-width:155px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th{text-align:left;padding:12px 9px;font-size:11px;color:#888da0;border-bottom:1px solid #eee}
+td{padding:13px 9px;border-bottom:1px solid #f0f0f3;font-size:13px;vertical-align:middle}
+.status{padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold;display:inline-block}
+.pago{background:#e4f7ee;color:#16865e}
+.pendente{background:#fff2dc;color:#b67c27}
+.vencido{background:#ffeded;color:#d34e4e}
+.actions{display:flex;gap:5px}
+.edit{background:#edf0fa;color:#45558e}
+.delete{background:#ffeded;color:#d34e4e}
+.remove{background:#ffeded;color:#d34e4e}
+.empty{text-align:center;color:#999;padding:30px}
+.section{display:none}
+.section.active{display:block}
+.help{font-size:12px;color:#888;margin-top:7px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){body{padding:12px}header h1{font-size:20px}.cards{gap:8px}.card{padding:13px}.card h2{font-size:17px}.filters{flex-direction:column}.filters select{max-width:none}}
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <header>
-    <div>
-        <h1>Controle de Vendas</h1>
-        <p>Gerencie seus clientes, produtos e pagamentos.</p>
-    </div>
-    <div class="logo">GESTÃO</div>
+<div>
+<h1>Controle de Gestão</h1>
+<p>Vendas, recebimentos e compromissos financeiros.</p>
+</div>
+<div class="logo">GESTÃO</div>
 </header>
 
+<nav>
+<button class="tab active" onclick="abrirAba('vendas',this)">Vendas</button>
+<button class="tab" onclick="abrirAba('contas',this)">Contas a pagar</button>
+</nav>
+
+<!-- ABA VENDAS -->
+<section id="vendas" class="section active">
+
 <div class="cards">
-
-    <div class="card">
-        <span>Total vendido</span>
-        <h2 class="blue" id="totalVendido">R$ 0,00</h2>
-    </div>
-
-    <div class="card">
-        <span>Total recebido</span>
-        <h2 class="green" id="totalRecebido">R$ 0,00</h2>
-    </div>
-
-    <div class="card">
-        <span>A receber</span>
-        <h2 class="orange" id="totalPendente">R$ 0,00</h2>
-    </div>
-
-    <div class="card">
-        <span>Lucro total</span>
-        <h2 class="purple" id="totalLucro">R$ 0,00</h2>
-    </div>
-
+<div class="card"><span>Total vendido</span><h2 class="blue" id="totalVendido">R$ 0,00</h2></div>
+<div class="card"><span>Total recebido</span><h2 class="green" id="totalRecebido">R$ 0,00</h2></div>
+<div class="card"><span>A receber</span><h2 class="orange" id="totalPendente">R$ 0,00</h2></div>
+<div class="card"><span>Lucro total</span><h2 class="purple" id="totalLucro">R$ 0,00</h2></div>
 </div>
 
 <div class="layout">
+<div class="box">
+<h3 id="tituloForm">Cadastrar venda</h3>
+<form id="formVenda">
+<input type="hidden" id="editId">
 
-<section class="box">
+<label>Nome do cliente</label>
+<input id="cliente" required placeholder="Nome do cliente">
 
-    <h3 id="tituloForm">Cadastrar venda</h3>
+<label>Produtos da venda</label>
+<div id="produtos"></div>
+<button type="button" class="add" onclick="adicionarProduto()">+ Adicionar produto</button>
 
-    <form id="formVenda">
-
-        <input type="hidden" id="editId">
-
-        <label>Nome do cliente</label>
-        <input id="cliente" type="text"
-            placeholder="Nome do cliente" required>
-
-        <label>Produtos da venda</label>
-
-        <div id="produtos"></div>
-
-        <button type="button" class="add"
-            onclick="adicionarProduto()">
-            + Adicionar produto
-        </button>
-
-        <div class="total-box">
-
-            <div class="total-line">
-                <span>Total da venda</span>
-                <strong id="totalVenda">R$ 0,00</strong>
-            </div>
-
-            <div class="total-line">
-                <span>Custo total</span>
-                <strong id="custoTotal">R$ 0,00</strong>
-            </div>
-
-            <div class="total-line">
-                <span>Lucro da venda</span>
-                <strong class="profit" id="lucroVenda">
-                    R$ 0,00
-                </strong>
-            </div>
-
-        </div>
-
-        <label>Pagamento</label>
-        <select id="status">
-            <option value="Pendente">Pendente</option>
-            <option value="Pago">Pago</option>
-        </select>
-
-        <label>Forma de pagamento</label>
-        <select id="forma">
-            <option value="">Selecione</option>
-            <option>Pix</option>
-            <option>Dinheiro</option>
-            <option>Cartão de crédito</option>
-            <option>Cartão de débito</option>
-            <option>Boleto</option>
-            <option>Transferência</option>
-            <option>A definir</option>
-        </select>
-
-        <button class="primary" type="submit"
-            id="btnSalvar">
-            + Cadastrar venda
-        </button>
-
-        <button type="button" class="secondary"
-            onclick="limparFormulario()">
-            Limpar formulário
-        </button>
-
-    </form>
-
-</section>
-
-<section class="box">
-
-    <h3>Histórico de vendas</h3>
-
-    <div class="filters">
-        <input id="busca" placeholder="Buscar cliente...">
-
-        <select id="filtro">
-            <option value="Todos">Todos</option>
-            <option value="Pago">Pagos</option>
-            <option value="Pendente">Pendentes</option>
-        </select>
-    </div>
-
-    <div class="table-wrap">
-        <table>
-
-            <thead>
-                <tr>
-                    <th>CLIENTE</th>
-                    <th>PRODUTOS</th>
-                    <th>VENDA</th>
-                    <th>LUCRO</th>
-                    <th>STATUS</th>
-                    <th>PAGAMENTO</th>
-                    <th>AÇÕES</th>
-                </tr>
-            </thead>
-
-            <tbody id="listaVendas"></tbody>
-
-        </table>
-    </div>
-
-</section>
-
+<div class="total-box">
+<div class="total-line"><span>Total da venda</span><strong id="totalVenda">R$ 0,00</strong></div>
+<div class="total-line"><span>Custo total</span><strong id="custoTotal">R$ 0,00</strong></div>
+<div class="total-line"><span>Lucro da venda</span><strong class="profit" id="lucroVenda">R$ 0,00</strong></div>
 </div>
+
+<label>Pagamento</label>
+<select id="status">
+<option value="Pendente">Pendente</option>
+<option value="Pago">Pago</option>
+</select>
+
+<label>Forma de pagamento</label>
+<select id="forma">
+<option value="">Selecione</option>
+<option>Pix</option><option>Dinheiro</option>
+<option>Cartão de crédito</option><option>Cartão de débito</option>
+<option>Boleto</option><option>Transferência</option><option>A definir</option>
+</select>
+
+<button class="primary" type="submit" id="btnSalvar">+ Cadastrar venda</button>
+<button type="button" class="secondary" onclick="limparFormulario()">Limpar formulário</button>
+</form>
+</div>
+
+<div class="box">
+<h3>Histórico de vendas</h3>
+<div class="filters">
+<input id="busca" placeholder="Buscar cliente...">
+<select id="filtro">
+<option value="Todos">Todos</option>
+<option value="Pago">Pagos</option>
+<option value="Pendente">Pendentes</option>
+</select>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>CLIENTE</th><th>PRODUTOS</th><th>VENDA</th>
+<th>LUCRO</th><th>STATUS</th><th>PAGAMENTO</th><th>AÇÕES</th>
+</tr></thead>
+<tbody id="listaVendas"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABA CONTAS A PAGAR -->
+<section id="contas" class="section">
+
+<div class="cards">
+<div class="card"><span>Total de contas</span><h2 class="blue" id="qtdContas">0</h2></div>
+<div class="card"><span>Total pendente</span><h2 class="orange" id="valorPendente">R$ 0,00</h2></div>
+<div class="card"><span>Total já pago</span><h2 class="green" id="valorPago">R$ 0,00</h2></div>
+<div class="card"><span>Contas vencidas</span><h2 class="red" id="valorVencido">R$ 0,00</h2></div>
+</div>
+
+<div class="layout">
+<div class="box">
+<h3 id="tituloConta">Cadastrar conta</h3>
+<form id="formConta">
+<input type="hidden" id="contaId">
+
+<label>Fornecedor / Empresa</label>
+<input id="fornecedor" required placeholder="Nome do fornecedor">
+
+<label>Descrição da conta</label>
+<input id="descricao" required placeholder="Ex: Boleto de mercadorias">
+
+<label>Valor do boleto (R$)</label>
+<input id="valorConta" type="number" min="0.01" step="0.01" required placeholder="0,00">
+
+<label>Data de vencimento</label>
+<input id="vencimento" type="date" required>
+
+<label>Número do boleto / Documento</label>
+<input id="documento" placeholder="Opcional">
+
+<label>Forma de pagamento</label>
+<select id="formaConta">
+<option value="">Selecione</option>
+<option>Boleto</option>
+<option>Pix</option>
+<option>Transferência</option>
+<option>Dinheiro</option>
+<option>Débito automático</option>
+<option>Outro</option>
+</select>
+
+<label>Status</label>
+<select id="statusConta" onchange="mostrarDataPagamento()">
+<option value="Pendente">Pendente</option>
+<option value="Pago">Pago</option>
+</select>
+
+<div id="campoDataPagamento" style="display:none">
+<label>Data do pagamento</label>
+<input id="dataPagamento" type="date">
+</div>
+
+<button type="submit" class="primary" id="btnConta">+ Cadastrar conta</button>
+<button type="button" class="secondary" onclick="limparConta()">Limpar formulário</button>
+</form>
+</div>
+
+<div class="box">
+<h3>Contas cadastradas</h3>
+<div class="filters">
+<input id="buscaConta" placeholder="Buscar fornecedor...">
+<select id="filtroConta">
+<option value="Todas">Todas as contas</option>
+<option value="Pendente">Pendentes</option>
+<option value="Pago">Pagas</option>
+<option value="Vencido">Vencidas</option>
+</select>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>FORNECEDOR</th>
+<th>DESCRIÇÃO</th>
+<th>VALOR</th>
+<th>VENCIMENTO</th>
+<th>STATUS</th>
+<th>PAGAMENTO</th>
+<th>AÇÕES</th>
+</tr></thead>
+<tbody id="listaContas"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
 </div>
 
 <script>
+// ARMAZENAMENTO
+let vendas = JSON.parse(localStorage.getItem("controleVendas") || "[]");
+let contas = JSON.parse(localStorage.getItem("contasPagar") || "[]");
 
-let vendas = JSON.parse(
-    localStorage.getItem("controleVendas") || "[]"
-);
-
-const form = document.getElementById("formVenda");
-
-function moeda(valor) {
-    return Number(valor || 0).toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
+function moeda(v){
+return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 }
 
-function adicionarProduto(dados = {}) {
-
-    const container = document.getElementById("produtos");
-
-    const div = document.createElement("div");
-    div.className = "product";
-
-    div.innerHTML = `
-        <div class="product-header">
-            <strong>Produto</strong>
-            <button type="button" class="remove"
-                onclick="removerProduto(this)">Excluir</button>
-        </div>
-
-        <label>Nome do produto</label>
-        <input class="nomeProduto" placeholder="Ex: Detergente"
-            value="${escapar(dados.nome || "")}" required>
-
-        <div class="product-grid">
-
-            <div>
-                <label>Quantidade</label>
-                <input class="quantidade" type="number"
-                    min="1" step="1" value="${dados.quantidade || 1}"
-                    oninput="calcular()" required>
-            </div>
-
-            <div>
-                <label>Venda unitária (R$)</label>
-                <input class="preco" type="number"
-                    min="0" step="0.01"
-                    value="${dados.preco ?? ""}"
-                    placeholder="0,00"
-                    oninput="calcular()" required>
-            </div>
-
-            <div>
-                <label>Custo unitário (R$)</label>
-                <input class="custo" type="number"
-                    min="0" step="0.01"
-                    value="${dados.custo ?? ""}"
-                    placeholder="0,00"
-                    oninput="calcular()" required>
-            </div>
-
-        </div>
-
-        <div class="subtotal">
-            <span>Subtotal: <strong class="subValor">R$ 0,00</strong></span>
-            <span>Lucro: <strong class="subLucro profit">R$ 0,00</strong></span>
-        </div>
-    `;
-
-    container.appendChild(div);
-    calcular();
+function dataHoje(){
+const d=new Date();
+return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
 }
 
-function escapar(texto) {
-    return String(texto).replace(/[&<>"']/g, c => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[c]);
+function dataBR(d){
+if(!d)return "-";
+return d.split("-").reverse().join("/");
 }
 
-function removerProduto(botao) {
-    const produtos = document.querySelectorAll(".product");
-
-    if (produtos.length <= 1) {
-        alert("A venda precisa ter pelo menos um produto.");
-        return;
-    }
-
-    botao.closest(".product").remove();
-    calcular();
+function abrirAba(id,botao){
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+botao.classList.add("active");
 }
 
-function obterProdutos() {
-
-    return [...document.querySelectorAll(".product")].map(div => {
-
-        const quantidade = Number(
-            div.querySelector(".quantidade").value
-        );
-
-        const preco = Number(
-            div.querySelector(".preco").value
-        );
-
-        const custo = Number(
-            div.querySelector(".custo").value
-        );
-
-        return {
-            nome: div.querySelector(".nomeProduto").value.trim(),
-            quantidade,
-            preco,
-            custo,
-            subtotal: quantidade * preco,
-            lucro: quantidade * (preco - custo)
-        };
-
-    });
-
+// PRODUTOS E VENDAS
+function adicionarProduto(p={}){
+const div=document.createElement("div");
+div.className="product";
+div.innerHTML=`
+<div class="product-header">
+<strong>Produto</strong>
+<button type="button" class="remove" onclick="removerProduto(this)">Excluir</button>
+</div>
+<label>Nome</label>
+<input class="nomeProduto" placeholder="Nome do produto" required value="${escapar(p.nome||"")}">
+<div class="product-grid">
+<div><label>Quantidade</label><input class="quantidade" type="number" min="1" step="1" value="${p.quantidade||1}" oninput="calcular()" required></div>
+<div><label>Venda unitária</label><input class="preco" type="number" min="0" step="0.01" value="${p.preco??""}" oninput="calcular()" required></div>
+<div><label>Custo unitário</label><input class="custo" type="number" min="0" step="0.01" value="${p.custo??""}" oninput="calcular()" required></div>
+</div>
+<div class="subtotal"><span>Subtotal: <strong class="subValor">R$ 0,00</strong></span><span>Lucro: <strong class="subLucro profit">R$ 0,00</strong></span></div>`;
+document.getElementById("produtos").appendChild(div);
+calcular();
 }
 
-function calcular() {
-
-    let total = 0;
-    let custoTotal = 0;
-    let lucro = 0;
-
-    document.querySelectorAll(".product").forEach(div => {
-
-        const qtd = Math.max(0,
-            Number(div.querySelector(".quantidade").value) || 0);
-
-        const preco = Math.max(0,
-            Number(div.querySelector(".preco").value) || 0);
-
-        const custo = Math.max(0,
-            Number(div.querySelector(".custo").value) || 0);
-
-        const subtotal = qtd * preco;
-        const custoProduto = qtd * custo;
-        const lucroProduto = subtotal - custoProduto;
-
-        total += subtotal;
-        custoTotal += custoProduto;
-        lucro += lucroProduto;
-
-        div.querySelector(".subValor").textContent =
-            moeda(subtotal);
-
-        div.querySelector(".subLucro").textContent =
-            moeda(lucroProduto);
-
-    });
-
-    document.getElementById("totalVenda").textContent =
-        moeda(total);
-
-    document.getElementById("custoTotal").textContent =
-        moeda(custoTotal);
-
-    document.getElementById("lucroVenda").textContent =
-        moeda(lucro);
+function escapar(t){
+return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-function salvar() {
-    localStorage.setItem("controleVendas",
-        JSON.stringify(vendas));
+function removerProduto(b){
+if(document.querySelectorAll(".product").length<=1){
+alert("Adicione pelo menos um produto.");
+return;
+}
+b.closest(".product").remove();
+calcular();
 }
 
-form.addEventListener("submit", function(e) {
+function obterProdutos(){
+return [...document.querySelectorAll(".product")].map(d=>{
+let quantidade=Number(d.querySelector(".quantidade").value);
+let preco=Number(d.querySelector(".preco").value);
+let custo=Number(d.querySelector(".custo").value);
+return {
+nome:d.querySelector(".nomeProduto").value.trim(),
+quantidade,preco,custo,
+subtotal:quantidade*preco,
+lucro:quantidade*(preco-custo)
+};
+});
+}
 
-    e.preventDefault();
+function calcular(){
+let total=0,custoTotal=0,lucro=0;
+document.querySelectorAll(".product").forEach(d=>{
+let q=Math.max(0,Number(d.querySelector(".quantidade").value)||0);
+let p=Math.max(0,Number(d.querySelector(".preco").value)||0);
+let c=Math.max(0,Number(d.querySelector(".custo").value)||0);
+let sub=q*p, luc=q*(p-c);
+total+=sub;custoTotal+=q*c;lucro+=luc;
+d.querySelector(".subValor").textContent=moeda(sub);
+d.querySelector(".subLucro").textContent=moeda(luc);
+});
+document.getElementById("totalVenda").textContent=moeda(total);
+document.getElementById("custoTotal").textContent=moeda(custoTotal);
+document.getElementById("lucroVenda").textContent=moeda(lucro);
+}
 
-    const produtos = obterProdutos();
-
-    if (produtos.some(p =>
-        !p.nome || p.quantidade <= 0 ||
-        p.preco < 0 || p.custo < 0
-    )) {
-        alert("Confira os dados dos produtos.");
-        return;
-    }
-
-    const id = document.getElementById("editId").value;
-
-    const venda = {
-        id: id || String(Date.now()) + Math.random(),
-        cliente: document.getElementById("cliente").value.trim(),
-        produtos,
-        status: document.getElementById("status").value,
-        forma: document.getElementById("forma").value
-    };
-
-    venda.total = produtos.reduce(
-        (s, p) => s + p.subtotal, 0
-    );
-
-    venda.custoTotal = produtos.reduce(
-        (s, p) => s + p.quantidade * p.custo, 0
-    );
-
-    venda.lucro = venda.total - venda.custoTotal;
-
-    if (id) {
-        vendas = vendas.map(v => v.id === id ? venda : v);
-    } else {
-        vendas.push(venda);
-    }
-
-    salvar();
-    atualizarTela();
-    limparFormulario();
-
-    alert("Venda salva com sucesso!");
-
+document.getElementById("formVenda").addEventListener("submit",e=>{
+e.preventDefault();
+let produtos=obterProdutos();
+if(produtos.some(p=>!p.nome||!Number.isInteger(p.quantidade)||p.quantidade<=0||!Number.isFinite(p.preco)||p.preco<0||!Number.isFinite(p.custo)||p.custo<0)){
+alert("Confira os dados dos produtos.");
+return;
+}
+let id=document.getElementById("editId").value;
+let venda={
+id:id||String(Date.now())+Math.random(),
+cliente:document.getElementById("cliente").value.trim(),
+produtos,
+status:document.getElementById("status").value,
+forma:document.getElementById("forma").value
+};
+venda.total=produtos.reduce((s,p)=>s+p.subtotal,0);
+venda.custoTotal=produtos.reduce((s,p)=>s+p.quantidade*p.custo,0);
+venda.lucro=venda.total-venda.custoTotal;
+if(id)vendas=vendas.map(v=>v.id===id?venda:venda);
+else vendas.push(venda);
+salvarVendas();
+atualizarVendas();
+limparFormulario();
+alert("Venda salva!");
 });
 
-function atualizarTela() {
-
-    const total = vendas.reduce((s,v) => s + v.total, 0);
-
-    const recebido = vendas
-        .filter(v => v.status === "Pago")
-        .reduce((s,v) => s + v.total, 0);
-
-    const pendente = vendas
-        .filter(v => v.status === "Pendente")
-        .reduce((s,v) => s + v.total, 0);
-
-    const lucro = vendas.reduce((s,v) => s + v.lucro, 0);
-
-    document.getElementById("totalVendido").textContent =
-        moeda(total);
-
-    document.getElementById("totalRecebido").textContent =
-        moeda(recebido);
-
-    document.getElementById("totalPendente").textContent =
-        moeda(pendente);
-
-    document.getElementById("totalLucro").textContent =
-        moeda(lucro);
-
-    renderizar();
+function salvarVendas(){
+localStorage.setItem("controleVendas",JSON.stringify(vendas));
 }
 
-function renderizar() {
-
-    const lista = document.getElementById("listaVendas");
-    const busca = document.getElementById("busca")
-        .value.toLowerCase();
-
-    const filtro = document.getElementById("filtro").value;
-
-    lista.innerHTML = "";
-
-    const filtradas = vendas.filter(v =>
-        v.cliente.toLowerCase().includes(busca) &&
-        (filtro === "Todos" || v.status === filtro)
-    );
-
-    if (!filtradas.length) {
-        lista.innerHTML =
-            '<tr><td colspan="7" class="empty">Nenhuma venda encontrada.</td></tr>';
-        return;
-    }
-
-    filtradas.forEach(v => {
-
-        const tr = document.createElement("tr");
-
-        function celula(texto) {
-            const td = document.createElement("td");
-            td.textContent = texto;
-            tr.appendChild(td);
-            return td;
-        }
-
-        celula(v.cliente);
-
-        celula(v.produtos.map(p =>
-            `${p.quantidade}x ${p.nome}`
-        ).join(", "));
-
-        celula(moeda(v.total));
-        celula(moeda(v.lucro));
-
-        const tdStatus = celula("");
-        const badge = document.createElement("span");
-        badge.className = "status " +
-            (v.status === "Pago" ? "pago" : "pendente");
-        badge.textContent = v.status;
-        tdStatus.appendChild(badge);
-
-        celula(v.forma || "Não informado");
-
-        const tdAcoes = celula("");
-        tdAcoes.className = "actions";
-
-        const editar = document.createElement("button");
-        editar.className = "edit";
-        editar.textContent = "Editar";
-        editar.onclick = () => editarVenda(v.id);
-
-        const excluir = document.createElement("button");
-        excluir.className = "delete";
-        excluir.textContent = "Excluir";
-        excluir.onclick = () => excluirVenda(v.id);
-
-        tdAcoes.append(editar, excluir);
-
-        lista.appendChild(tr);
-
-    });
-
+function atualizarVendas(){
+let total=vendas.reduce((s,v)=>s+Number(v.total||0),0);
+let recebido=vendas.filter(v=>v.status==="Pago").reduce((s,v)=>s+Number(v.total||0),0);
+let pendente=vendas.filter(v=>v.status==="Pendente").reduce((s,v)=>s+Number(v.total||0),0);
+let lucro=vendas.reduce((s,v)=>s+Number(v.lucro||0),0);
+document.getElementById("totalVendido").textContent=moeda(total);
+document.getElementById("totalRecebido").textContent=moeda(recebido);
+document.getElementById("totalPendente").textContent=moeda(pendente);
+document.getElementById("totalLucro").textContent=moeda(lucro);
+renderizarVendas();
 }
 
-function editarVenda(id) {
-
-    const v = vendas.find(v => v.id === id);
-
-    document.getElementById("editId").value = v.id;
-    document.getElementById("cliente").value = v.cliente;
-    document.getElementById("status").value = v.status;
-    document.getElementById("forma").value = v.forma;
-
-    document.getElementById("produtos").innerHTML = "";
-
-    v.produtos.forEach(p => adicionarProduto(p));
-
-    document.getElementById("tituloForm").textContent =
-        "Editar venda";
-
-    document.getElementById("btnSalvar").textContent =
-        "Salvar alterações";
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
+function renderizarVendas(){
+let lista=document.getElementById("listaVendas");
+let busca=document.getElementById("busca").value.toLowerCase();
+let filtro=document.getElementById("filtro").value;
+lista.innerHTML="";
+let dados=vendas.filter(v=>v.cliente.toLowerCase().includes(busca)&&(filtro==="Todos"||v.status===filtro));
+if(!dados.length){
+lista.innerHTML='<tr><td colspan="7" class="empty">Nenhuma venda encontrada.</td></tr>';
+return;
+}
+dados.forEach(v=>{
+let tr=document.createElement("tr");
+function td(t){let x=document.createElement("td");x.textContent=t;tr.appendChild(x);return x;}
+td(v.cliente);
+td((v.produtos||[]).map(p=>p.quantidade+"x "+p.nome).join(", "));
+td(moeda(v.total));
+td(moeda(v.lucro));
+let st=td("");
+let badge=document.createElement("span");
+badge.className="status "+(v.status==="Pago"?"pago":"pendente");
+badge.textContent=v.status;st.appendChild(badge);
+td(v.forma||"-");
+let a=td("");a.className="actions";
+let ed=document.createElement("button");ed.className="edit";ed.textContent="Editar";ed.onclick=()=>editarVenda(v.id);
+let ex=document.createElement("button");ex.className="delete";ex.textContent="Excluir";ex.onclick=()=>excluirVenda(v.id);
+a.append(ed,ex);lista.appendChild(tr);
+});
 }
 
-function excluirVenda(id) {
-
-    if (!confirm("Deseja excluir esta venda?")) return;
-
-    vendas = vendas.filter(v => v.id !== id);
-
-    salvar();
-    atualizarTela();
+function editarVenda(id){
+let v=vendas.find(x=>x.id===id);
+document.getElementById("editId").value=v.id;
+document.getElementById("cliente").value=v.cliente;
+document.getElementById("status").value=v.status;
+document.getElementById("forma").value=v.forma;
+document.getElementById("produtos").innerHTML="";
+v.produtos.forEach(p=>adicionarProduto(p));
+document.getElementById("tituloForm").textContent="Editar venda";
+document.getElementById("btnSalvar").textContent="Salvar alterações";
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function limparFormulario() {
-
-    form.reset();
-
-    document.getElementById("editId").value = "";
-
-    document.getElementById("produtos").innerHTML = "";
-
-    adicionarProduto();
-
-    document.getElementById("tituloForm").textContent =
-        "Cadastrar venda";
-
-    document.getElementById("btnSalvar").textContent =
-        "+ Cadastrar venda";
-
-    calcular();
+function excluirVenda(id){
+if(!confirm("Excluir esta venda?"))return;
+vendas=vendas.filter(v=>v.id!==id);
+salvarVendas();atualizarVendas();
 }
 
-document.getElementById("busca")
-    .addEventListener("input", renderizar);
-
-document.getElementById("filtro")
-    .addEventListener("change", renderizar);
-
+function limparFormulario(){
+document.getElementById("formVenda").reset();
+document.getElementById("editId").value="";
+document.getElementById("produtos").innerHTML="";
 adicionarProduto();
-atualizarTela();
+document.getElementById("tituloForm").textContent="Cadastrar venda";
+document.getElementById("btnSalvar").textContent="+ Cadastrar venda";
+}
 
+document.getElementById("busca").addEventListener("input",renderizarVendas);
+document.getElementById("filtro").addEventListener("change",renderizarVendas);
+
+// CONTAS A PAGAR
+function statusReal(c){
+if(c.status==="Pago")return "Pago";
+if(c.vencimento<dataHoje())return "Vencido";
+return "Pendente";
+}
+
+function salvarContas(){
+localStorage.setItem("contasPagar",JSON.stringify(contas));
+}
+
+function mostrarDataPagamento(){
+let pago=document.getElementById("statusConta").value==="Pago";
+document.getElementById("campoDataPagamento").style.display=pago?"block":"none";
+if(pago&&!document.getElementById("dataPagamento").value){
+document.getElementById("dataPagamento").value=dataHoje();
+}
+}
+
+document.getElementById("formConta").addEventListener("submit",e=>{
+e.preventDefault();
+let id=document.getElementById("contaId").value;
+let status=document.getElementById("statusConta").value;
+let conta={
+id:id||String(Date.now())+Math.random(),
+fornecedor:document.getElementById("fornecedor").value.trim(),
+descricao:document.getElementById("descricao").value.trim(),
+valor:Number(document.getElementById("valorConta").value),
+vencimento:document.getElementById("vencimento").value,
+documento:document.getElementById("documento").value.trim(),
+forma:document.getElementById("formaConta").value,
+status,
+dataPagamento:status==="Pago"?(document.getElementById("dataPagamento").value||dataHoje()):""
+};
+if(!conta.vencimento||!conta.fornecedor||!conta.descricao||conta.valor<=0){
+alert("Confira os dados da conta.");
+return;
+}
+if(id)contas=contas.map(c=>c.id===id?conta:c);
+else contas.push(conta);
+salvarContas();
+atualizarContas();
+limparConta();
+alert("Conta cadastrada com sucesso!");
+});
+
+function atualizarContas(){
+let pendentes=contas.filter(c=>statusReal(c)!=="Pago");
+let pagos=contas.filter(c=>c.status==="Pago");
+let vencidos=contas.filter(c=>statusReal(c)==="Vencido");
+document.getElementById("qtdContas").textContent=contas.length;
+document.getElementById("valorPendente").textContent=moeda(pendentes.reduce((s,c)=>s+c.valor,0));
+document.getElementById("valorPago").textContent=moeda(pagos.reduce((s,c)=>s+c.valor,0));
+document.getElementById("valorVencido").textContent=moeda(vencidos.reduce((s,c)=>s+c.valor,0));
+renderizarContas();
+}
+
+function renderizarContas(){
+let lista=document.getElementById("listaContas");
+let busca=document.getElementById("buscaConta").value.toLowerCase();
+let filtro=document.getElementById("filtroConta").value;
+lista.innerHTML="";
+let dados=contas.filter(c=>{
+let st=statusReal(c);
+return (c.fornecedor.toLowerCase().includes(busca)||c.descricao.toLowerCase().includes(busca))&&(filtro==="Todas"||st===filtro);
+});
+dados.sort((a,b)=>a.vencimento.localeCompare(b.vencimento));
+if(!dados.length){
+lista.innerHTML='<tr><td colspan="7" class="empty">Nenhuma conta encontrada.</td></tr>';
+return;
+}
+dados.forEach(c=>{
+let tr=document.createElement("tr");
+function td(t){let x=document.createElement("td");x.textContent=t;tr.appendChild(x);return x;}
+td(c.fornecedor);
+td(c.descricao);
+td(moeda(c.valor));
+td(dataBR(c.vencimento));
+let st=statusReal(c);
+let s=td("");
+let badge=document.createElement("span");
+badge.className="status "+(st==="Pago"?"pago":st==="Vencido"?"vencido":"pendente");
+badge.textContent=st;s.appendChild(badge);
+td(c.status==="Pago"?(c.forma||"-")+" - "+dataBR(c.dataPagamento):c.forma||"-");
+let a=td("");a.className="actions";
+let ed=document.createElement("button");ed.className="edit";ed.textContent="Editar";ed.onclick=()=>editarConta(c.id);
+let ex=document.createElement("button");ex.className="delete";ex.textContent="Excluir";ex.onclick=()=>excluirConta(c.id);
+a.append(ed,ex);
+lista.appendChild(tr);
+});
+}
+
+function editarConta(id){
+let c=contas.find(x=>x.id===id);
+document.getElementById("contaId").value=c.id;
+document.getElementById("fornecedor").value=c.fornecedor;
+document.getElementById("descricao").value=c.descricao;
+document.getElementById("valorConta").value=c.valor;
+document.getElementById("vencimento").value=c.vencimento;
+document.getElementById("documento").value=c.documento||"";
+document.getElementById("formaConta").value=c.forma||"";
+document.getElementById("statusConta").value=c.status;
+document.getElementById("dataPagamento").value=c.dataPagamento||"";
+mostrarDataPagamento();
+document.getElementById("tituloConta").textContent="Editar conta";
+document.getElementById("btnConta").textContent="Salvar alterações";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function excluirConta(id){
+if(!confirm("Deseja excluir esta conta?"))return;
+contas=contas.filter(c=>c.id!==id);
+salvarContas();atualizarContas();
+}
+
+function limparConta(){
+document.getElementById("formConta").reset();
+document.getElementById("contaId").value="";
+document.getElementById("campoDataPagamento").style.display="none";
+document.getElementById("tituloConta").textContent="Cadastrar conta";
+document.getElementById("btnConta").textContent="+ Cadastrar conta";
+}
+
+document.getElementById("buscaConta").addEventListener("input",renderizarContas);
+document.getElementById("filtroConta").addEventListener("change",renderizarContas);
+
+// INICIALIZAÇÃO
+adicionarProduto();
+atualizarVendas();
+atualizarContas();
 </script>
-
 </body>
 </html>
